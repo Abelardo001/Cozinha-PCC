@@ -1,0 +1,28 @@
+{% load static %}
+<section class="py-16 md:py-24 bg-gray-50">
+  <div class="container mx-auto px-4 md:px-6">
+    <h2 class="text-center text-3xl md:text-4xl font-bold tracking-tight">O que nossos clientes dizem</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center text-gray-600">Milhares de pessoas já pediram conosco e adoraram!</p>
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      {% for dp in depoimento %}
+      <div class="relative bg-white p-8 rounded-2xl shadow-lg border border-gray-100 flex flex-col justify-between">
+        <!-- Quote Icon -->
+      
+
+        <p class="text-gray-700 leading-relaxed mb-6">{{ dp.comentario }}</p>
+
+        <div class="flex items-center gap-4 mt-auto">
+          <img src="{{ dp.foto.url }}" alt="{{ dp.nome }}" class="h-14 w-14 rounded-full object-cover border-2 border-green-500">
+          <div>
+            <p class="font-semibold text-gray-900">{{ dp.nome }}</p>
+            <p class="text-sm text-gray-500"> {{ dp.cliente_desde }}</p>
+            <!-- Avaliação -->
+            
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozinha PCC - Encomendas de Comida</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#00a86b",
+            secondary: "#ff7a00",
+            "background-light": "#ffffff",
+            "background-soft": "#f4f4f4",
+            "text-main": "#333333",
+            "text-muted": "#666666"
+          },
+          fontFamily: { display: ["Inter", "sans-serif"] },
+          borderRadius: { DEFAULT: "8px", lg: "12px", xl: "16px", full: "9999px" },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body { min-height: max(884px, 100dvh); }
+  </style>
+</head>
+
+<body class="bg-background-light font-display text-text-main">
+
+  <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 w-full border-b border-gray-200 bg-background-light/80 backdrop-blur-lg" id="inicio">
+      <div class="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
+        <a class="text-2xl font-bold text-primary" href="{% url 'index' %}">Cozinha PCC</a>
+        <nav class="hidden items-center gap-6 md:flex">
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="#inicio">Início</a>
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="#cardapio">Cardápio</a>
+  
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="#contacto">Contacto</a>
+        </nav>
+        <a class="hidden h-10 items-center justify-center rounded-lg bg-secondary px-5 text-sm font-bold text-white shadow-sm transition-transform hover:scale-105 md:flex open-modal" href="{% url 'admin:index' %}">
+        Login
+        </a>
+        <button class="p-2 text-text-main md:hidden">
+          <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+      </div>
+    </header>
+
+  
+ {% block content  %} {% endblock %}
+
+    <!-- JavaScript para abrir/fechar o modal -->
+    <script>
+      const modal = document.getElementById('orderModal');
+      const openButtons = document.querySelectorAll('.open-modal');
+      const closeButtons = document.querySelectorAll('.close-modal');
+
+      openButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+
+      closeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+      });
+
+      // Fechar ao clicar fora do conteúdo
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    </script>
+  </div>
+</body>
+</html>

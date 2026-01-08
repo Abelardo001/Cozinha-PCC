@@ -1,0 +1,105 @@
+{% load static %}
+
+<section class="py-12 md:py-20" id="cardapio">
+  <div class="container mx-auto px-4 md:px-6">
+    <h2 class="text-center text-3xl font-bold tracking-tighter">O nosso Cardápio</h2>
+    <p class="mx-auto mt-2 max-w-2xl text-center text-text-muted">
+      Explore as nossas especialidades, preparadas com os melhores ingredientes.
+    </p>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {% for prato in pratos %}
+      <div class="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+        <img src="{{ prato.foto.url }}" alt="{{ prato.nome }}" class="h-48 w-full object-cover">
+        <div class="flex flex-grow flex-col p-4">
+          <p class="text-lg font-semibold">{{ prato.nome }}</p>
+          <p class="mt-1 text-sm text-text-muted flex-grow">{{ prato.descricao }}</p>
+          <div class="mt-4 flex items-center justify-between">
+            <p class="text-base font-bold text-primary">kz {{ prato.preco }}</p>
+            
+            <button 
+                onclick="abrirModal('{{ prato.nome }}', '{{ prato.preco }}', '{{ request.build_absolute_uri }}{{ prato.foto.url }}')"
+                class="flex h-10 items-center justify-center rounded bg-primary px-5 text-sm font-bold text-white transition-all hover:bg-primary/90">
+                Fazer Encomenda
+            </button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div id="modal-endereco" class="fixed inset-0 z-[999] hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-md mx-4 rounded-xl bg-white p-6 shadow-2xl border border-gray-100">
+        <h3 class="text-2xl font-bold text-gray-800 mb-2">Finalizar Pedido</h3>
+        <p id="info-prato" class="mb-4 text-primary font-medium border-b pb-2"></p>
+        
+        <div class="mb-4">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Endereço de Entrega:
+              <p class="block text-sm font-semibold text-gray-700 mb-2">pagamento na entrega </p>
+            </label>
+            <textarea id="campo-endereco" 
+                class="w-full rounded-lg border border-gray-300 p-3 focus:ring-2 focus:ring-primary focus:outline-none transition-all" 
+                rows="3" 
+                placeholder="Ex: Bairro Tal, Rua X, Casa nº 10"></textarea>
+        </div>
+        
+        <div class="flex gap-3">
+            <button onclick="fecharModal()" class="flex-1 rounded-lg bg-gray-100 py-3 font-bold text-gray-600 hover:bg-gray-200 transition-colors">
+                Cancelar
+            </button>
+            <button onclick="enviarParaWhatsapp()" class="flex-1 rounded-lg bg-green-500 py-3 font-bold text-white hover:bg-green-600 transition-colors shadow-lg shadow-green-200">
+                Enviar WhatsApp
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let dadosPedido = {};
+
+    function abrirModal(nome, preco, foto) {
+        // Salva os dados do prato clicado
+        dadosPedido = { nome, preco, foto };
+        
+        // Atualiza o resumo no modal
+        document.getElementById('info-prato').innerText = `Prato: ${nome} (Kz ${preco})`;
+        
+        // Exibe o modal
+        const modal = document.getElementById('modal-endereco');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function fecharModal() {
+        const modal = document.getElementById('modal-endereco');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.getElementById('campo-endereco').value = ""; // Limpa o campo
+    }
+
+    function enviarParaWhatsapp() {
+        const endereco = document.getElementById('campo-endereco').value;
+        const telefone = "244931370270"; // Seu número configurado
+        
+        if (!endereco.trim()) {
+            alert("Por favor, digite o endereço de entrega!");
+            return;
+        }
+
+        // Monta a mensagem para o WhatsApp
+        // %0A serve para pular linha
+        const mensagem = `*NOVA ENCOMENDA*%0A%0A` +
+                         `*Item:* ${dadosPedido.nome}%0A` +
+                         `*Valor:* Kz ${dadosPedido.preco}%0A` +
+                         `*Entrega em:* ${endereco}%0A%0A` +
+                         `*Foto do Prato:* ${dadosPedido.foto}`;
+
+        const url = `https://wa.me/${telefone}?text=${mensagem}`;
+        
+        // Abre o WhatsApp e fecha o modal
+        window.open(url, '_blank');
+        fecharModal();
+    }
+</script>
